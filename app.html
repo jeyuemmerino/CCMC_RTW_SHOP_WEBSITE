@@ -1,642 +1,1532 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CCMC RTW Shop — Management Workspace</title>
+  <meta name="theme-color" content="#392D2A" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
-  <script src="https://unpkg.com/html5-qrcode" defer></script>
-  <style>
-    .cart-summary-box {
-      margin-top: 1rem;
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--border, #e5d8cf);
-    }
-    .cart-summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.5rem;
-      font-size: 0.92rem;
-    }
-    .cart-grand-total {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding-top: 0.6rem;
-      margin-top: 0.5rem;
-      border-top: 1px solid var(--border, #e5d8cf);
-      font-weight: 700;
-      font-size: 1.15rem;
-    }
-    .quick-tags-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 0.5rem;
-      margin-top: 0.65rem;
-    }
-    .tag-chip-btn {
-      text-align: left;
-      padding: 0.55rem 0.7rem;
-      border-radius: 8px;
-      border: 1px solid var(--border, #e5d8cf);
-      background: #faf5f0;
-      cursor: pointer;
-    }
-    .tag-chip-btn:hover:not(:disabled) {
-      background: #f3ddd2;
-    }
-    .tag-chip-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-    .receipts-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1rem;
-    }
-    .receipt-card {
-      border: 1px solid var(--border, #e5d8cf);
-      border-radius: 10px;
-      padding: 0.9rem;
-      background: #fffdfb;
-    }
-  </style>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
 </head>
-<body>
+
+<body class="workspace-page">
   <div class="app-shell">
-    <!-- Sidebar -->
     <aside class="sidebar">
       <div class="sidebar-brand">
-        <span>CCMC RTW Shop</span>
-        <div class="brand-title">Soft Luxury POS &amp; Stock</div>
+        <div class="brand-logo">C</div>
+
+        <div>
+          <span class="brand-title">CCMC RTW Shop</span>
+          <p class="brand-subtitle">Retail Management</p>
+        </div>
+
       </div>
 
-      <ul class="nav-list" id="nav-list">
-        <li><button class="nav-btn active" data-tab="dashboard">Dashboard</button></li>
-        <li><button class="nav-btn" data-tab="checkout">POS Checkout</button></li>
-        <li><button class="nav-btn" data-tab="products">Products</button></li>
-        <li><button class="nav-btn" data-tab="sales">Sales</button></li>
-        <li><button class="nav-btn" data-tab="inventory">Inventory</button></li>
-        <li><button class="nav-btn" data-tab="reports">Reports &amp; P&amp;L</button></li>
-        <li><button class="nav-btn" data-tab="customers">Customers</button></li>
-        <li><button class="nav-btn owner-only" data-tab="users">Users &amp; Audit</button></li>
-        <li><button class="nav-btn owner-only" data-tab="settings">Settings</button></li>
-      </ul>
+      <nav class="sidebar-navigation">
+        <p class="nav-label">WORKSPACE</p>
+        <ul class="nav-list" id="nav-list">
+
+          <li>
+            <button class="nav-btn active" data-tab="dashboard">
+              <i data-lucide="layout-dashboard"></i>
+              <span>Dashboard</span>
+            </button>
+          </li>
+
+          <li>
+            <button class="nav-btn" data-tab="checkout">
+              <i data-lucide="shopping-bag"></i>
+              <span>POS Checkout</span>
+            </button>
+          </li>
+
+          <li>
+            <button class="nav-btn" data-tab="products">
+              <i data-lucide="shirt"></i>
+              <span>Products</span>
+            </button>
+          </li>
+
+          <li>
+            <button class="nav-btn" data-tab="sales">
+              <i data-lucide="receipt-text"></i>
+              <span>Sales</span>
+            </button>
+          </li>
+
+          <li>
+            <button class="nav-btn" data-tab="inventory">
+              <i data-lucide="package"></i>
+              <span>Inventory</span>
+            </button>
+          </li>
+
+          <li>
+            <button class="nav-btn" data-tab="customers">
+              <i data-lucide="users-round"></i>
+              <span>Customers</span>
+            </button>
+          </li>
+
+          <li>
+            <button class="nav-btn" data-tab="reports">
+              <i data-lucide="chart-no-axes-combined"></i>
+              <span>Reports &amp; P&amp;L</span>
+            </button>
+          </li>
+
+        </ul>
+
+        <div class="owner-only">
+
+          <p class="nav-label">ADMINISTRATION</p>
+
+          <ul class="nav-list">
+
+            <li>
+              <button class="nav-btn" data-tab="users">
+                <i data-lucide="shield-check"></i>
+                <span>Users &amp; Audit</span>
+              </button>
+            </li>
+
+            <li>
+              <button class="nav-btn" data-tab="settings">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+              </button>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </nav>
+
+      <div class="sidebar-footer">
+
+        <div class="store-status">
+          <span class="status-dot"></span>
+          <span>Store Workspace</span>
+        </div>
+
+        <small>CCMC RTW Shop &copy; 2026</small>
+
+      </div>
+
     </aside>
 
-    <!-- Main Area -->
+    <!-- =====================================
+         MAIN WORKSPACE
+    ====================================== -->
+
     <div class="main-area">
+
       <header class="topbar">
+
         <div class="topbar-left">
+
+          <span class="workspace-label">
+            MANAGEMENT WORKSPACE
+          </span>
+
           <h2 id="page-title">Dashboard</h2>
+
         </div>
+
         <div class="topbar-right">
-          <span id="user-badge" class="role-pill">Loading...</span>
-          <button id="logout-btn" class="btn btn-secondary btn-sm no-print">Logout</button>
+
+          <div class="current-date" id="current-date"></div>
+
+          <div class="user-profile">
+
+            <div class="user-avatar">
+              <i data-lucide="user-round"></i>
+            </div>
+
+            <span id="user-badge" class="role-pill">
+              Loading...
+            </span>
+
+          </div>
+
+          <button
+            type="button"
+            id="logout-btn"
+            class="btn btn-secondary btn-sm no-print"
+          >
+            <i data-lucide="log-out"></i>
+            Logout
+          </button>
+
         </div>
+
       </header>
 
       <main class="content-container">
-        <!-- 1. DASHBOARD -->
+
+        <!-- =====================================
+             1. DASHBOARD
+        ====================================== -->
+
         <section id="tab-dashboard" class="tab-panel">
-          <div class="card" style="margin-bottom: 1.25rem;">
-            <div class="card-header" style="margin-bottom: 0;">
+
+          <div class="page-intro">
+
+            <div>
+              <span class="section-eyebrow">BUSINESS OVERVIEW</span>
+
+              <h1>Store Performance</h1>
+
+              <p>
+                Monitor your sales, inventory, and daily
+                business operations.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="switchTab('checkout')"
+            >
+              <i data-lucide="shopping-bag"></i>
+              New Transaction
+            </button>
+
+          </div>
+
+          <div class="card filter-card">
+
+            <div class="card-header">
+
               <h3 class="card-title">Analytics Overview</h3>
-              <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-                <select id="dash-period" style="width: auto;">
+
+              <div class="filter-group">
+
+                <select id="dash-period">
                   <option value="all">All Time</option>
-                  <option value="daily">Daily (Today)</option>
-                  <option value="weekly">Weekly (Last 7 Days)</option>
-                  <option value="monthly">Monthly (This Month)</option>
+                  <option value="daily">Today</option>
+                  <option value="weekly">Last 7 Days</option>
+                  <option value="monthly">This Month</option>
                   <option value="custom">Custom Date Range</option>
                 </select>
-                <span id="dash-custom-dates" class="hidden" style="display: inline-flex; gap: 0.4rem; align-items: center; flex-wrap: wrap;">
-                  <input type="date" id="dash-start-date" style="width: auto;" />
-                  <span class="kpi-sub">to</span>
-                  <input type="date" id="dash-end-date" style="width: auto;" />
-                </span>
+
+                <div id="dash-custom-dates" class="hidden date-range">
+
+                  <input type="date" id="dash-start-date" aria-label="Start date" />
+
+                  <span>to</span>
+
+                  <input type="date" id="dash-end-date" aria-label="End date" />
+
+                </div>
+
               </div>
+
             </div>
+
           </div>
 
           <div class="kpi-grid" id="dashboard-kpis"></div>
 
           <div class="grid-2">
+
             <div class="card">
+
               <div class="card-header">
                 <h3 class="card-title">Sales by Category</h3>
+                <i data-lucide="chart-bar"></i>
               </div>
+
+              <p class="kpi-sub">
+                Revenue generated by merchandise category.
+              </p>
+
               <div id="category-bars"></div>
+
             </div>
 
             <div class="card">
+
               <div class="card-header">
-                <h3 class="card-title">Low-Stock &amp; Out-of-Stock Alerts</h3>
+                <h3 class="card-title">Stock Alerts</h3>
+                <i data-lucide="package-search"></i>
               </div>
+
+              <p class="kpi-sub">
+                Products that require replenishment.
+              </p>
+
               <div id="low-stock-list"></div>
+
             </div>
+
           </div>
 
           <div class="card">
+
             <div class="card-header">
-              <h3 class="card-title">Recent Sales Transactions</h3>
+
+              <h3 class="card-title">Recent Sales</h3>
+
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                onclick="switchTab('sales')"
+              >
+                View All
+              </button>
+
             </div>
+
             <div class="table-wrap">
+
               <table>
+
                 <thead>
                   <tr>
                     <th>Sale ID</th>
                     <th>Date</th>
-                    <th>Customer</th>
-                    <th>Item</th>
-                    <th>Qty</th>
-                    <th>Discount</th>
-                    <th>Total</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Net Total</th>
                     <th>Status</th>
                   </tr>
                 </thead>
+
                 <tbody id="recent-sales-tbody"></tbody>
+
               </table>
+
             </div>
+
           </div>
+
         </section>
 
-        <!-- POS CHECKOUT (MULTI-ITEM CART) -->
-        <section id="tab-checkout" class="tab-panel hidden">
-          <div id="checkout-banner" class="alert-box alert-info hidden" style="margin-bottom: 1rem;"></div>
+        <!-- =====================================
+             2. POS CHECKOUT
+        ====================================== -->
 
-          <div class="grid-split-main">
-            <!-- Left: Scanner, Manual Add & Live Stock -->
-            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <section id="tab-checkout" class="tab-panel hidden">
+
+          <div class="page-intro">
+
+            <div>
+              <span class="section-eyebrow">POINT OF SALE</span>
+              <h1>Cashier Workspace</h1>
+              <p>Process in-store purchases and customer payments.</p>
+            </div>
+
+            <div class="terminal-status">
+              <span class="status-dot"></span>
+              Terminal Ready
+            </div>
+
+          </div>
+
+          <div
+            id="checkout-banner"
+            class="alert-box alert-info hidden"
+            role="status"
+          ></div>
+
+          <div class="grid-split-main pos-layout">
+
+            <!-- Product Selection -->
+
+            <div class="pos-products">
+
               <div class="card">
+
                 <div class="card-header">
-                  <h3 class="card-title">1. Scan SKU / Camera / Quick Tags</h3>
+                  <h3 class="card-title">Scan Merchandise</h3>
+                  <i data-lucide="scan-barcode"></i>
                 </div>
 
                 <div class="form-group">
-                  <label for="pos-sku-input">Scan Barcode / QR or Type SKU (Press Enter)</label>
-                  <div style="display: flex; gap: 0.5rem; align-items: center;">
-                    <input type="text" id="pos-sku-input" placeholder="e.g., CCMC-SP-001-L-BLK" />
-                    <button type="button" id="pos-sku-add-btn" class="btn btn-secondary btn-sm" style="white-space: nowrap;">Add SKU</button>
-                    <button type="button" id="pos-camera-btn" class="btn btn-secondary btn-sm" style="white-space: nowrap;">Scan Camera</button>
+
+                  <label for="pos-sku-input">
+                    Barcode / QR Code / SKU
+                  </label>
+
+                  <div class="scan-input-group">
+
+                    <input
+                      type="text"
+                      id="pos-sku-input"
+                      placeholder="Scan or enter product SKU..."
+                      autocomplete="off"
+                    />
+
+                    <button
+                      type="button"
+                      id="pos-sku-add-btn"
+                      class="btn btn-primary"
+                    >
+                      Add
+                    </button>
+
+                    <button
+                      type="button"
+                      id="pos-camera-btn"
+                      class="btn btn-secondary"
+                    >
+                      Scan Camera
+                    </button>
+
                   </div>
+
                   <small id="pos-scan-feedback" class="kpi-sub"></small>
-                  <div id="pos-qr-reader" class="hidden" style="margin-top: 0.65rem; border-radius: 8px; overflow: hidden;"></div>
+
+                  <div id="pos-qr-reader" class="hidden"></div>
+
                 </div>
 
-                <div class="form-group" style="margin-bottom: 0;">
-                  <label>Catalog Quick-Scan Tags</label>
-                  <div id="pos-quick-tags" class="quick-tags-grid"></div>
-                </div>
               </div>
 
               <div class="card">
+
                 <div class="card-header">
-                  <h3 class="card-title">2. Manual Item Selection</h3>
+                  <h3 class="card-title">Product Catalog</h3>
+                  <i data-lucide="shirt"></i>
                 </div>
-                <form id="pos-manual-form" style="display: flex; gap: 0.5rem; align-items: flex-end; flex-wrap: wrap;">
-                  <div class="form-group" style="flex: 2; min-width: 200px; margin-bottom: 0;">
+
+                <p class="kpi-sub">
+                  Select a product to add it to the current transaction.
+                </p>
+
+                <div class="form-group">
+
+                  <label for="pos-product-search">
+                    Search Products
+                  </label>
+
+                  <input
+                    type="search"
+                    id="pos-product-search"
+                    placeholder="Search merchandise..."
+                  />
+
+                </div>
+
+                <div id="pos-quick-tags" class="quick-tags-grid"></div>
+
+              </div>
+
+              <div class="card">
+
+                <div class="card-header">
+                  <h3 class="card-title">Manual Item Selection</h3>
+                </div>
+
+                <form id="pos-manual-form" class="manual-selection">
+
+                  <div class="form-group">
+
                     <label for="pos-product-select">Product</label>
-                    <select id="pos-product-select"></select>
+
+                    <select id="pos-product-select" required></select>
+
                   </div>
-                  <div class="form-group" style="width: 90px; margin-bottom: 0;">
-                    <label for="pos-qty-input">Qty</label>
-                    <input type="number" id="pos-qty-input" min="1" step="1" value="1" required />
+
+                  <div class="form-group">
+
+                    <label for="pos-qty-input">Quantity</label>
+
+                    <input
+                      type="number"
+                      id="pos-qty-input"
+                      min="1"
+                      step="1"
+                      value="1"
+                      required
+                    />
+
                   </div>
-                  <button type="submit" class="btn btn-secondary">Add to Cart</button>
+
+                  <button type="submit" class="btn btn-primary">
+                    Add to Cart
+                  </button>
+
                 </form>
+
               </div>
 
               <div class="card">
+
                 <div class="card-header">
-                  <h3 class="card-title">Live Shelf Stock</h3>
+                  <h3 class="card-title">Available Shelf Stock</h3>
                 </div>
+
                 <div class="table-wrap">
+
                   <table>
+
                     <thead>
                       <tr>
                         <th>SKU</th>
-                        <th>Item &amp; Variant</th>
+                        <th>Product</th>
                         <th>Price</th>
                         <th>Stock</th>
                       </tr>
                     </thead>
+
                     <tbody id="pos-stock-tbody"></tbody>
+
                   </table>
+
                 </div>
+
               </div>
+
             </div>
 
-            <!-- Right: Checkout Cart & Total Due -->
-            <div>
-              <div class="card">
+            <!-- Checkout Panel -->
+
+            <div class="pos-checkout-panel">
+
+              <div class="card checkout-card">
+
                 <div class="card-header">
-                  <h3 class="card-title">Checkout Cart</h3>
-                  <button type="button" id="pos-clear-cart-btn" class="btn btn-secondary btn-sm">Clear</button>
+
+                  <div>
+                    <span class="section-eyebrow">CURRENT ORDER</span>
+                    <h3 class="card-title">Checkout Cart</h3>
+                  </div>
+
+                  <button
+                    type="button"
+                    id="pos-clear-cart-btn"
+                    class="btn btn-secondary btn-sm"
+                  >
+                    Clear Cart
+                  </button>
+
                 </div>
 
                 <div class="form-group">
+
                   <label for="pos-customer-select">Customer</label>
+
                   <select id="pos-customer-select"></select>
+
+                  <small class="kpi-sub">
+                    Select Walk-in Customer for anonymous purchases.
+                  </small>
+
                 </div>
 
-                <div class="table-wrap">
+                <div class="table-wrap cart-table">
+
                   <table>
+
                     <thead>
                       <tr>
                         <th>Item</th>
                         <th>Qty</th>
                         <th>Subtotal</th>
-                        <th></th>
+                        <th>Action</th>
                       </tr>
                     </thead>
+
                     <tbody id="pos-cart-tbody">
-                      <tr><td colspan="4" class="kpi-sub">Cart is empty.</td></tr>
+
+                      <tr>
+                        <td colspan="4" class="kpi-sub">
+                          No items added.
+                        </td>
+                      </tr>
+
                     </tbody>
+
                   </table>
+
                 </div>
 
                 <div class="cart-summary-box">
+
                   <div class="cart-summary-row">
-                    <label for="pos-discount-input" style="margin: 0;">Transaction Discount (₱)</label>
-                    <input type="number" id="pos-discount-input" min="0" step="0.01" value="0" style="width: 120px; text-align: right;" />
-                  </div>
-                  <div class="cart-summary-row">
-                    <span class="kpi-sub">Gross Subtotal</span>
+
+                    <span>Subtotal</span>
+
                     <strong id="pos-subtotal">₱0.00</strong>
+
                   </div>
+
+                  <div class="form-group">
+
+                    <label for="pos-discount-input">
+                      Transaction Discount (₱)
+                    </label>
+
+                    <input
+                      type="number"
+                      id="pos-discount-input"
+                      min="0"
+                      step="0.01"
+                      value="0"
+                    />
+
+                  </div>
+
                   <div class="cart-summary-row">
-                    <span class="kpi-sub">Discount</span>
+
+                    <span>Discount</span>
+
                     <strong id="pos-discount-display">-₱0.00</strong>
+
                   </div>
+
                   <div class="cart-grand-total">
-                    <span>Total Due</span>
-                    <span id="pos-grand-total">₱0.00</span>
+
+                    <div>
+                      <span>TOTAL AMOUNT DUE</span>
+                      <h2 id="pos-grand-total">₱0.00</h2>
+                    </div>
+
+                    <i data-lucide="wallet"></i>
+
                   </div>
+
                 </div>
 
-                <button type="button" id="pos-complete-btn" class="btn btn-primary w-full" style="margin-top: 1rem;">
-                  Complete Checkout &amp; Deduct Stock
+                <!-- Payment Details -->
+
+                <div class="payment-panel" id="pos-payment-panel">
+
+                  <h3>Payment Details</h3>
+
+                  <div class="form-group">
+
+                    <label for="pos-payment-method">
+                      Payment Method
+                    </label>
+
+                    <select id="pos-payment-method">
+                      <option value="Cash">Cash</option>
+                      <option value="GCash">GCash</option>
+                    </select>
+
+                  </div>
+
+                  <div id="pos-cash-wrap">
+
+                    <div class="form-group">
+
+                      <label for="pos-cash">
+                        Cash Received (₱)
+                      </label>
+
+                      <input
+                        type="number"
+                        id="pos-cash"
+                        min="0"
+                        step="0.01"
+                        placeholder="0.00"
+                      />
+
+                    </div>
+
+                  </div>
+
+                  <div id="pos-reference-wrap" hidden>
+
+                    <div class="form-group">
+
+                      <label for="pos-reference">
+                        GCash Reference Number
+                      </label>
+
+                      <input
+                        type="text"
+                        id="pos-reference"
+                        placeholder="Enter verified payment reference"
+                        autocomplete="off"
+                      />
+
+                      <small class="kpi-sub">
+                        Verify the payment before completing the transaction.
+                      </small>
+
+                    </div>
+
+                  </div>
+
+                  <div class="change-display">
+
+                    <span>PAYMENT SUMMARY</span>
+
+                    <h3 id="pos-change">Change: ₱0.00</h3>
+
+                  </div>
+
+                </div>
+
+                <button
+                  type="button"
+                  id="pos-complete-btn"
+                  class="btn btn-primary w-full checkout-button"
+                  disabled
+                >
+                  <i data-lucide="check-circle"></i>
+                  Complete Transaction
                 </button>
+
+                <p class="checkout-note">
+                  Inventory is automatically updated after
+                  a successful checkout.
+                </p>
+
               </div>
+
             </div>
+
           </div>
 
-          <div class="card" style="margin-top: 1.25rem;">
+          <!-- Transaction Receipts -->
+
+          <div class="card">
+
             <div class="card-header">
-              <h3 class="card-title">Session Checkout Receipts</h3>
-              <span id="pos-receipt-count" class="kpi-sub">0 receipts</span>
+
+              <h3 class="card-title">Transaction Receipts</h3>
+
+              <span id="pos-receipt-count" class="kpi-sub">
+                0 transactions
+              </span>
+
             </div>
+
             <div id="pos-receipts-log" class="receipts-grid">
-              <p class="kpi-sub">No checkouts completed yet in this session.</p>
+
+              <p class="kpi-sub">
+                No completed transactions.
+              </p>
+
             </div>
+
           </div>
+
         </section>
 
-        <!-- 2. PRODUCTS -->
+        <!-- =====================================
+             3. PRODUCT MANAGEMENT
+        ====================================== -->
+
         <section id="tab-products" class="tab-panel hidden">
+
+          <div class="page-intro">
+
+            <div>
+              <span class="section-eyebrow">MERCHANDISE</span>
+              <h1>Product Management</h1>
+              <p>Manage apparel, variants, prices, and available stock.</p>
+            </div>
+
+          </div>
+
           <div class="grid-split-main">
+
             <div class="card">
+
               <div class="card-header">
-                <h3 class="card-title">Product Catalog</h3>
+                <h3 class="card-title">Product Directory</h3>
               </div>
+
               <div class="toolbar">
-                <input type="text" id="product-search" placeholder="Search SKU or name..." />
+
+                <input
+                  type="search"
+                  id="product-search"
+                  placeholder="Search SKU or product name..."
+                />
+
                 <select id="product-category-filter">
+
                   <option value="ALL">All Categories</option>
                   <option value="Sportswear">Sportswear</option>
                   <option value="RTW Tops">RTW Tops</option>
+                  <option value="RTW Bottoms">RTW Bottoms</option>
                   <option value="Outerwear">Outerwear</option>
                   <option value="Accessories">Accessories</option>
+
                 </select>
+
               </div>
+
               <div class="table-wrap">
+
                 <table>
+
                   <thead>
                     <tr>
                       <th>SKU</th>
                       <th>Product</th>
+                      <th>Category</th>
                       <th>Size / Variant</th>
-                      <th>WAC Cost</th>
-                      <th>Price</th>
+                      <th class="owner-only">Unit Cost</th>
+                      <th>Selling Price</th>
                       <th>Stock</th>
                       <th>Status</th>
                     </tr>
                   </thead>
+
                   <tbody id="products-tbody"></tbody>
+
                 </table>
-              </div>
-            </div>
 
-            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-              <div class="card">
-                <div class="card-header">
-                  <h3 class="card-title">Add / Update Single Product</h3>
-                </div>
-                <form id="product-form">
-                  <div class="form-group">
-                    <label for="prod-sku">SKU / Barcode</label>
-                    <input type="text" id="prod-sku" placeholder="e.g., CCMC-SP-001-L-BLK" required />
-                  </div>
-                  <div class="form-group">
-                    <label for="prod-name">Product Name</label>
-                    <input type="text" id="prod-name" placeholder="e.g., Dry-Fit Pro Training Tee" required />
-                  </div>
-                  <div class="form-group">
-                    <label for="prod-category">Category</label>
-                    <select id="prod-category">
-                      <option value="Sportswear">Sportswear</option>
-                      <option value="RTW Tops">RTW Tops</option>
-                      <option value="Outerwear">Outerwear</option>
-                      <option value="Accessories">Accessories</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label for="prod-size">Size / Variant</label>
-                    <input type="text" id="prod-size" placeholder="e.g., L / Black" required />
-                  </div>
-                  <div class="form-group">
-                    <label for="prod-cost">Unit Cost (₱)</label>
-                    <input type="number" id="prod-cost" min="0" step="0.01" required />
-                  </div>
-                  <div class="form-group">
-                    <label for="prod-price">Selling Price (₱)</label>
-                    <input type="number" id="prod-price" min="0" step="0.01" required />
-                  </div>
-                  <div class="form-group">
-                    <label for="prod-stock">Initial Stock Qty</label>
-                    <input type="number" id="prod-stock" min="0" step="1" value="0" required />
-                  </div>
-                  <button type="submit" class="btn btn-primary w-full">Save Product</button>
-                </form>
               </div>
 
-              <!-- BULK IMPORT CARD -->
-              <div class="card">
-                <div class="card-header">
-                  <h3 class="card-title">Bulk Import Products</h3>
-                </div>
-                <div class="form-group">
-                  <label for="bulk-csv-file">Upload CSV File</label>
-                  <input type="file" id="bulk-csv-file" accept=".csv,.txt" />
-                </div>
-                <div class="form-group">
-                  <label for="bulk-products-text">Or Paste Rows (SKU, Name, Category, Size, Cost, Price, Stock)</label>
-                  <textarea id="bulk-products-text" rows="5" placeholder="CCMC-SP-001-L-BLK,Dry-Fit Tee,Sportswear,L / Black,160,280,25"></textarea>
-                </div>
-                <button type="button" id="bulk-import-btn" class="btn btn-secondary w-full">Import All Products</button>
-                <p id="bulk-feedback" class="kpi-sub" style="margin-top: 0.65rem;"></p>
-              </div>
             </div>
+
+            <div class="card owner-only">
+
+              <div class="card-header">
+                <h3 class="card-title">Register Product</h3>
+                <i data-lucide="package-plus"></i>
+              </div>
+
+              <form id="product-form">
+
+                <div class="form-group">
+
+                  <label for="prod-sku">SKU / Barcode</label>
+
+                  <input
+                    type="text"
+                    id="prod-sku"
+                    placeholder="Enter unique SKU"
+                    required
+                  />
+
+                </div>
+
+                <div class="form-group">
+
+                  <label for="prod-name">Product Name</label>
+
+                  <input
+                    type="text"
+                    id="prod-name"
+                    placeholder="Enter merchandise name"
+                    required
+                  />
+
+                </div>
+
+                <div class="form-group">
+
+                  <label for="prod-category">Category</label>
+
+                  <select id="prod-category">
+
+                    <option value="Sportswear">Sportswear</option>
+                    <option value="RTW Tops">RTW Tops</option>
+                    <option value="RTW Bottoms">RTW Bottoms</option>
+                    <option value="Outerwear">Outerwear</option>
+                    <option value="Accessories">Accessories</option>
+
+                  </select>
+
+                </div>
+
+                <div class="form-group">
+
+                  <label for="prod-size">Size / Color / Variant</label>
+
+                  <input
+                    type="text"
+                    id="prod-size"
+                    placeholder="e.g., Large / Black"
+                    required
+                  />
+
+                </div>
+
+                <div class="form-group">
+
+                  <label for="prod-cost">Acquisition Cost (₱)</label>
+
+                  <input
+                    type="number"
+                    id="prod-cost"
+                    min="0"
+                    step="0.01"
+                    required
+                  />
+
+                </div>
+
+                <div class="form-group">
+
+                  <label for="prod-price">Selling Price (₱)</label>
+
+                  <input
+                    type="number"
+                    id="prod-price"
+                    min="0.01"
+                    step="0.01"
+                    required
+                  />
+
+                </div>
+
+                <div class="form-group">
+
+                  <label for="prod-stock">Initial Stock Quantity</label>
+
+                  <input
+                    type="number"
+                    id="prod-stock"
+                    min="0"
+                    step="1"
+                    value="0"
+                    required
+                  />
+
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full">
+                  Register Product
+                </button>
+
+              </form>
+
+            </div>
+
           </div>
+
         </section>
 
-        <!-- 3. SALES PROCESSING -->
+        <!-- =====================================
+             4. SALES MANAGEMENT
+        ====================================== -->
+
         <section id="tab-sales" class="tab-panel hidden">
-          <div class="grid-split-main">
-            <div class="card">
-              <div class="card-header">
-                <h3 class="card-title">Record New Sale (Auto Stock Deduction)</h3>
-              </div>
-              <form id="sale-form">
-                <div class="form-group">
-                  <label for="sale-customer">Customer</label>
-                  <select id="sale-customer"></select>
-                </div>
-                <div class="form-group">
-                  <label for="sale-sku-scan">Quick Scan / Type SKU (Press Enter)</label>
-                  <div style="display: flex; gap: 0.5rem; align-items: center;">
-                    <input type="text" id="sale-sku-scan" placeholder="Scan barcode/QR or type SKU..." />
-                    <button type="button" id="toggle-camera-btn" class="btn btn-secondary btn-sm" style="white-space: nowrap;">
-                      Scan Camera
-                    </button>
-                  </div>
-                  <small id="scan-feedback" class="kpi-sub"></small>
-                  <div id="qr-reader" class="hidden" style="margin-top: 0.65rem; border-radius: 8px; overflow: hidden;"></div>
-                </div>
-                <div class="form-group">
-                  <label for="sale-product">Select Product</label>
-                  <select id="sale-product"></select>
-                </div>
-                <div class="form-group">
-                  <label for="sale-qty">Quantity</label>
-                  <input type="number" id="sale-qty" min="1" step="1" value="1" required />
-                </div>
-                <div class="form-group">
-                  <label for="sale-discount">Transaction Discount (₱)</label>
-                  <input type="number" id="sale-discount" min="0" step="0.01" value="0" />
-                </div>
-                <div class="alert-box alert-info" id="sale-preview">
-                  Estimated Total: ₱0.00
-                </div>
-                <button type="submit" class="btn btn-primary w-full">Complete Sale</button>
-              </form>
+
+          <div class="page-intro">
+
+            <div>
+              <span class="section-eyebrow">TRANSACTIONS</span>
+              <h1>Sales Management</h1>
+              <p>Review completed purchases and process merchandise returns.</p>
             </div>
 
-            <div class="card">
-              <div class="card-header">
-                <h3 class="card-title">Record Return / Exchange</h3>
-              </div>
-              <form id="return-form">
-                <div class="form-group">
-                  <label for="return-sale">Select Completed Sale</label>
-                  <select id="return-sale"></select>
-                </div>
-                <div class="form-group">
-                  <label for="return-qty">Return Quantity</label>
-                  <input type="number" id="return-qty" min="1" step="1" value="1" required />
-                </div>
-                <div class="form-group">
-                  <label for="return-refund">Refund Amount (₱)</label>
-                  <input type="number" id="return-refund" min="0" step="0.01" required />
-                </div>
-                <div class="form-group">
-                  <label for="return-condition">Item Condition</label>
-                  <select id="return-condition">
-                    <option value="resalable">Resalable (Restores Stock &amp; Reverses COGS)</option>
-                    <option value="damaged">Damaged (Classified as Inventory Loss)</option>
-                  </select>
-                </div>
-                <button type="submit" class="btn btn-secondary w-full">Process Return</button>
-              </form>
-            </div>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="switchTab('checkout')"
+            >
+              <i data-lucide="plus"></i>
+              New Sale
+            </button>
+
           </div>
 
           <div class="card">
+
             <div class="card-header">
-              <h3 class="card-title">Sales Ledger</h3>
+              <h3 class="card-title">Sales Transaction Ledger</h3>
             </div>
+
             <div class="table-wrap">
+
               <table>
+
                 <thead>
                   <tr>
-                    <th>ID</th>
+                    <th>Sale ID</th>
                     <th>Date</th>
                     <th>Customer</th>
                     <th>Product</th>
                     <th>Qty</th>
+                    <th>Unit Price</th>
                     <th>Discount</th>
                     <th>Net Total</th>
+                    <th>Payment</th>
+                    <th>Cashier ID</th>
                     <th>Status</th>
-                    <th>Action</th>
                   </tr>
                 </thead>
+
                 <tbody id="sales-ledger-tbody"></tbody>
+
               </table>
+
             </div>
+
           </div>
+
+          <div class="card owner-only">
+
+            <div class="card-header">
+              <h3 class="card-title">Process Merchandise Return</h3>
+              <i data-lucide="undo-2"></i>
+            </div>
+
+            <form id="return-form">
+
+              <div class="form-group">
+
+                <label for="return-sale">Original Sale</label>
+
+                <select id="return-sale" required></select>
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="return-qty">Return Quantity</label>
+
+                <input
+                  type="number"
+                  id="return-qty"
+                  min="1"
+                  step="1"
+                  value="1"
+                  required
+                />
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="return-condition">Merchandise Condition</label>
+
+                <select id="return-condition">
+
+                  <option value="resalable">
+                    Resalable — Return to Inventory
+                  </option>
+
+                  <option value="damaged">
+                    Damaged — Inventory Loss
+                  </option>
+
+                </select>
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="return-reason">Reason for Return</label>
+
+                <textarea
+                  id="return-reason"
+                  rows="3"
+                  placeholder="Enter reason..."
+                  required
+                ></textarea>
+
+              </div>
+
+              <div class="alert-box alert-info">
+                Refund amounts are calculated automatically
+                using the original transaction price and discount.
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                Process Return
+              </button>
+
+            </form>
+
+          </div>
+
         </section>
 
-        <!-- 4. INVENTORY (STOCK-IN WAC, LOSSES & EXPENSES) -->
+        <!-- =====================================
+             5. INVENTORY MANAGEMENT
+        ====================================== -->
+
         <section id="tab-inventory" class="tab-panel hidden">
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-header">
-                <h3 class="card-title">Stock-In (Weighted Average Cost)</h3>
-              </div>
-              <form id="stockin-form">
-                <div class="form-group">
-                  <label for="stockin-product">Product</label>
-                  <select id="stockin-product"></select>
-                </div>
-                <div class="form-group">
-                  <label for="stockin-qty">New Quantity Received (Qn)</label>
-                  <input type="number" id="stockin-qty" min="1" step="1" required />
-                </div>
-                <div class="form-group">
-                  <label for="stockin-cost">New Purchase Unit Cost (Cn in ₱)</label>
-                  <input type="number" id="stockin-cost" min="0" step="0.01" required />
-                </div>
-                <div class="form-group">
-                  <label for="stockin-reason">Remarks / Supplier</label>
-                  <input type="text" id="stockin-reason" placeholder="e.g., Restock from supplier" />
-                </div>
-                <button type="submit" class="btn btn-primary w-full">Add Stock &amp; Recalculate WAC</button>
-              </form>
+
+          <div class="page-intro">
+
+            <div>
+              <span class="section-eyebrow">STOCK CONTROL</span>
+              <h1>Inventory Management</h1>
+              <p>Monitor stock movements, replenishment, and inventory losses.</p>
             </div>
 
+          </div>
+
+          <div class="grid-2">
+
             <div class="card">
+
               <div class="card-header">
-                <h3 class="card-title">Record Inventory Loss or Operating Expense</h3>
+                <h3 class="card-title">Inventory Operations</h3>
+                <i data-lucide="package-open"></i>
               </div>
-              <form id="loss-expense-form">
+
+              <form id="inventory-form">
+
                 <div class="form-group">
-                  <label for="le-type">Record Type</label>
-                  <select id="le-type">
-                    <option value="loss">Inventory Loss (Damaged / Missing / Write-off)</option>
-                    <option value="expense">Operating Expense (Rent, Utilities, Wages, Transport)</option>
+
+                  <label for="inventory-type">Operation</label>
+
+                  <select id="inventory-type">
+
+                    <option value="stockin">Stock In</option>
+                    <option value="stockout">Stock Out</option>
+                    <option value="loss" class="owner-only">Inventory Loss</option>
+                    <option value="expense" class="owner-only">Operating Expense</option>
+
                   </select>
+
                 </div>
-                <div id="loss-fields">
+
+                <!-- Stock In -->
+
+                <div id="stockin-fields">
+
                   <div class="form-group">
+
+                    <label for="stockin-product">Product</label>
+
+                    <select id="stockin-product"></select>
+
+                  </div>
+
+                  <div class="form-group">
+
+                    <label for="stockin-qty">Quantity Received</label>
+
+                    <input
+                      type="number"
+                      id="stockin-qty"
+                      min="1"
+                      step="1"
+                    />
+
+                  </div>
+
+                  <div class="form-group">
+
+                    <label for="stockin-cost">New Unit Cost (₱)</label>
+
+                    <input
+                      type="number"
+                      id="stockin-cost"
+                      min="0"
+                      step="0.01"
+                    />
+
+                  </div>
+
+                  <div class="form-group">
+
+                    <label for="stockin-reason">Supplier / Remarks</label>
+
+                    <input
+                      type="text"
+                      id="stockin-reason"
+                      placeholder="Supplier or delivery details"
+                    />
+
+                  </div>
+
+                </div>
+
+                <!-- Stock Out -->
+
+                <div id="stockout-fields" class="hidden">
+
+                  <div class="form-group">
+
+                    <label for="stock-product">Product</label>
+
+                    <select id="stock-product"></select>
+
+                  </div>
+
+                  <div class="form-group">
+
+                    <label for="stock-qty">Quantity Removed</label>
+
+                    <input
+                      type="number"
+                      id="stock-qty"
+                      min="1"
+                      step="1"
+                    />
+
+                  </div>
+
+                  <div class="form-group">
+
+                    <label for="stock-reason">Reason</label>
+
+                    <input type="text" id="stock-reason" />
+
+                  </div>
+
+                </div>
+
+                <!-- Inventory Loss -->
+
+                <div id="loss-fields" class="hidden">
+
+                  <div class="form-group">
+
                     <label for="loss-product">Affected Product</label>
+
                     <select id="loss-product"></select>
+
                   </div>
+
                   <div class="form-group">
-                    <label for="loss-qty">Damaged/Lost Qty</label>
-                    <input type="number" id="loss-qty" min="1" step="1" value="1" />
+
+                    <label for="loss-qty">Lost / Damaged Quantity</label>
+
+                    <input
+                      type="number"
+                      id="loss-qty"
+                      min="1"
+                      step="1"
+                    />
+
                   </div>
+
                   <div class="form-group">
+
                     <label for="loss-reason">Reason</label>
-                    <input type="text" id="loss-reason" placeholder="e.g., Fabric stain / write-off" />
+
+                    <textarea id="loss-reason" rows="3"></textarea>
+
                   </div>
+
                 </div>
+
+                <!-- Operating Expense -->
+
                 <div id="expense-fields" class="hidden">
+
                   <div class="form-group">
+
                     <label for="exp-category">Expense Category</label>
+
                     <select id="exp-category">
+
                       <option value="Rent">Rent</option>
                       <option value="Utilities">Utilities</option>
                       <option value="Wages">Staff Wages</option>
                       <option value="Transportation">Transportation</option>
                       <option value="Supplies">Supplies</option>
+                      <option value="Other">Other Expenses</option>
+
                     </select>
+
                   </div>
+
                   <div class="form-group">
+
                     <label for="exp-amount">Amount (₱)</label>
-                    <input type="number" id="exp-amount" min="0" step="0.01" />
+
+                    <input
+                      type="number"
+                      id="exp-amount"
+                      min="0.01"
+                      step="0.01"
+                    />
+
                   </div>
+
                   <div class="form-group">
-                    <label for="exp-notes">Notes</label>
-                    <input type="text" id="exp-notes" placeholder="e.g., Monthly stall electricity" />
+
+                    <label for="exp-notes">Description</label>
+
+                    <textarea id="exp-notes" rows="3"></textarea>
+
                   </div>
+
                 </div>
-                <button type="submit" class="btn btn-secondary w-full">Save Entry</button>
+
+                <button type="submit" class="btn btn-primary w-full">
+                  Save Inventory Entry
+                </button>
+
               </form>
+
+            </div>
+
+            <div class="card">
+
+              <div class="card-header">
+                <h3 class="card-title">Inventory Guidelines</h3>
+              </div>
+
+              <div class="guideline-item">
+
+                <i data-lucide="package-plus"></i>
+
+                <div>
+                  <h4>Stock In</h4>
+                  <p>
+                    Record newly received merchandise.
+                    Weighted average cost is recalculated automatically.
+                  </p>
+                </div>
+
+              </div>
+
+              <div class="guideline-item">
+
+                <i data-lucide="package-minus"></i>
+
+                <div>
+                  <h4>Stock Out</h4>
+                  <p>
+                    Record authorized non-sale stock transfers.
+                    Customer purchases must use POS Checkout.
+                  </p>
+                </div>
+
+              </div>
+
+              <div class="guideline-item owner-only">
+
+                <i data-lucide="package-x"></i>
+
+                <div>
+                  <h4>Inventory Loss</h4>
+                  <p>
+                    Record damaged or missing merchandise
+                    and its associated acquisition cost.
+                  </p>
+                </div>
+
+              </div>
+
+              <div class="guideline-item owner-only">
+
+                <i data-lucide="wallet"></i>
+
+                <div>
+                  <h4>Operating Expenses</h4>
+                  <p>
+                    Record business expenses for accurate
+                    profit and loss reporting.
+                  </p>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="card">
+
+            <div class="card-header">
+              <h3 class="card-title">Stock Movement History</h3>
+            </div>
+
+            <div class="table-wrap">
+
+              <table>
+
+                <thead>
+                  <tr>
+                    <th>Reference</th>
+                    <th>Date</th>
+                    <th>Product</th>
+                    <th>Movement</th>
+                    <th>Quantity</th>
+                    <th>Unit Cost</th>
+                    <th>Remarks</th>
+                  </tr>
+                </thead>
+
+                <tbody id="stock-history-tbody"></tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <section id="tab-customers" class="tab-panel hidden">
+
+          <div class="page-intro">
+
+            <div>
+              <span class="section-eyebrow">CUSTOMER RECORDS</span>
+              <h1>Customer Management</h1>
+              <p>Maintain customer profiles and purchasing information.</p>
+            </div>
+
+          </div>
+
+          <div class="grid-split-main">
+
+            <div class="card">
+
+              <div class="card-header">
+                <h3 class="card-title">Customer Directory</h3>
+              </div>
+
+              <div class="table-wrap">
+
+                <table>
+
+                  <thead>
+                    <tr>
+                      <th>Customer ID</th>
+                      <th>Customer Name</th>
+                      <th>Contact</th>
+                      <th>Transactions</th>
+                      <th>Total Spent</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="customers-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+
+              <div class="card-header">
+                <h3 class="card-title">Register Customer</h3>
+                <i data-lucide="user-round-plus"></i>
+              </div>
+
+              <form id="customer-form">
+                <div class="form-group">
+                  <label for="cust-name">Full Name</label>
+                  <input
+                    type="text"
+                    id="cust-name"
+                    placeholder="Customer name"
+                    required
+                  />
+
+                </div>
+                <div class="form-group">
+                  <label for="cust-contact">Contact Number</label>
+                  <input
+                    type="tel"
+                    id="cust-contact"
+                    placeholder="09XX XXX XXXX"
+                  />
+
+                </div>
+
+                <div class="form-group">
+
+                  <label for="cust-notes">
+                    Notes / Merchandise Preferences
+                  </label>
+
+                  <textarea
+                    id="cust-notes"
+                    rows="4"
+                    placeholder="Optional customer information..."
+                  ></textarea>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full">
+                  Register Customer
+                </button>
+
+              </form>
+
+              <p class="kpi-sub">
+                Customer records are for internal store operations only.
+                No customer login account is created.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-reports" class="tab-panel hidden">
+          <div class="page-intro">
+            <div>
+              <span class="section-eyebrow">BUSINESS INTELLIGENCE</span>
+              <h1>Reports &amp; Analytics</h1>
+              <p>Review financial performance and inventory valuation.</p>
             </div>
           </div>
 
           <div class="card">
             <div class="card-header">
-              <h3 class="card-title">Stock Movement History</h3>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>ID</th>
-                    <th>Date</th>
-                    <th>Product</th>
-                    <th>Type</th>
-                    <th>Qty</th>
-                    <th>Unit Cost</th>
-                    <th>Notes</th>
-                  </tr>
-                </thead>
-                <tbody id="stock-history-tbody"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
+              <h3 class="card-title">Report Filters</h3>
+              <div class="filter-group no-print">
 
-        <!-- 5. REPORTS & PROFIT AND LOSS -->
-        <section id="tab-reports" class="tab-panel hidden">
-          <div class="card" style="margin-bottom: 1.25rem;">
-            <div class="card-header">
-              <h3 class="card-title">Profit &amp; Loss &amp; Sales Summary</h3>
-              <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;" class="no-print">
-                <select id="report-period" style="width: auto;">
+                <select id="report-period">
                   <option value="all">All Time</option>
-                  <option value="daily">Daily (Today)</option>
-                  <option value="weekly">Weekly (Last 7 Days)</option>
-                  <option value="monthly">Monthly (This Month)</option>
+                  <option value="daily">Today</option>
+                  <option value="weekly">Last 7 Days</option>
+                  <option value="monthly">This Month</option>
                   <option value="custom">Custom Date Range</option>
                 </select>
-                <span id="report-custom-dates" class="hidden" style="display: inline-flex; gap: 0.4rem; align-items: center; flex-wrap: wrap;">
-                  <input type="date" id="report-start-date" style="width: auto;" />
-                  <span class="kpi-sub">to</span>
-                  <input type="date" id="report-end-date" style="width: auto;" />
-                </span>
-                <button type="button" id="export-report-btn" class="btn btn-secondary btn-sm">Export CSV</button>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">Print Report</button>
+
+                <div id="report-custom-dates" class="hidden date-range">
+                  <input type="date" id="report-start-date" aria-label="Start date" />
+                  <span>to</span>
+                  <input type="date" id="report-end-date" aria-label="End date" />
+                </div>
+                <button
+                  type="button"
+                  id="export-report-btn"
+                  class="btn btn-secondary btn-sm"
+                >
+                  <i data-lucide="download"></i>
+                  Export CSV
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn-primary btn-sm"
+                  onclick="window.print()"
+                >
+                  <i data-lucide="printer"></i>
+                  Print
+                </button>
               </div>
             </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Profit &amp; Loss Statement</h3>
+            </div>
             <div id="pnl-provisional-banner" class="alert-box alert-info hidden">
-              <strong>Provisional Net Profit:</strong> Operating expense records are incomplete (e.g., Rent or Utilities not yet logged), so net profit may not reflect full period expenses.
+              <strong>Provisional Financial Report</strong>
+              <p>
+                Operating expense records may be incomplete.
+                Reported profit may not reflect all business expenses.
+              </p>
             </div>
             <div id="pnl-restricted-msg" class="alert-box alert-error hidden">
-              Access Restricted: Detailed Profit &amp; Loss reports are available to authorized Shop Owners only.
+              Detailed financial reports are available to
+              authorized owners only.
             </div>
-            <div class="table-wrap" id="pnl-table-wrap">
+            <div id="pnl-table-wrap" class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Line Item</th>
-                    <th>Amount / Margin</th>
+                    <th>Financial Description</th>
+                    <th>Amount</th>
                   </tr>
                 </thead>
                 <tbody id="pnl-tbody"></tbody>
               </table>
             </div>
           </div>
-
           <div class="card">
             <div class="card-header">
-              <h3 class="card-title">Inventory Valuation Summary</h3>
+              <h3 class="card-title">Current Inventory Valuation</h3>
             </div>
             <div class="table-wrap">
               <table>
@@ -645,9 +1535,9 @@
                     <th>SKU</th>
                     <th>Product</th>
                     <th>Category</th>
-                    <th>Stock Qty</th>
+                    <th>Stock</th>
                     <th>WAC Unit Cost</th>
-                    <th>Total Inventory Value</th>
+                    <th>Inventory Value</th>
                   </tr>
                 </thead>
                 <tbody id="inventory-report-tbody"></tbody>
@@ -656,112 +1546,87 @@
           </div>
         </section>
 
-        <!-- 6. CUSTOMERS -->
-        <section id="tab-customers" class="tab-panel hidden">
-          <div class="grid-split-main">
-            <div class="card">
-              <div class="card-header">
-                <h3 class="card-title">Customer Directory &amp; Purchase Summary</h3>
-              </div>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>ID</th>
-                      <th>Name</th>
-                      <th>Contact</th>
-                      <th>Orders</th>
-                      <th>Total Spent</th>
-                    </tr>
-                  </thead>
-                  <tbody id="customers-tbody"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="card-header">
-                <h3 class="card-title">Register Customer</h3>
-              </div>
-              <form id="customer-form">
-                <div class="form-group">
-                  <label for="cust-name">Full Name</label>
-                  <input type="text" id="cust-name" required />
-                </div>
-                <div class="form-group">
-                  <label for="cust-contact">Contact Number</label>
-                  <input type="text" id="cust-contact" placeholder="09XX-XXX-XXXX" />
-                </div>
-                <div class="form-group">
-                  <label for="cust-notes">Notes / Preferred Apparel</label>
-                  <input type="text" id="cust-notes" placeholder="e.g., Regular L sportswear buyer" />
-                </div>
-                <button type="submit" class="btn btn-primary w-full">Add Customer</button>
-              </form>
+        <section id="tab-users" class="tab-panel hidden">
+          <div class="page-intro">
+            <div>
+              <span class="section-eyebrow">ACCESS MANAGEMENT</span>
+              <h1>Users &amp; Audit Trail</h1>
+              <p>Manage authorized accounts and monitor system activities.</p>
             </div>
           </div>
-        </section>
-
-        <!-- 7. USERS & AUDIT TRAIL (OWNER ONLY) -->
-        <section id="tab-users" class="tab-panel hidden">
           <div class="grid-split-main">
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">System Users</h3>
+                <h3 class="card-title">Authorized Personnel</h3>
               </div>
               <div class="table-wrap">
                 <table>
                   <thead>
                     <tr>
-                      <th>Name</th>
-                      <th>Username</th>
+                      <th>Full Name</th>
+                      <th>ID Number</th>
                       <th>Role</th>
                       <th>Status</th>
+                      <th>Action</th>
                     </tr>
                   </thead>
                   <tbody id="users-tbody"></tbody>
                 </table>
               </div>
             </div>
-
             <div class="card">
               <div class="card-header">
                 <h3 class="card-title">Create User Account</h3>
+                <i data-lucide="user-round-plus"></i>
               </div>
               <form id="user-form">
                 <div class="form-group">
                   <label for="new-user-name">Full Name</label>
-                  <input type="text" id="new-user-name" required />
+                  <input
+                    type="text"
+                    id="new-user-name"
+                    placeholder="Enter personnel name"
+                    required
+                  />
                 </div>
                 <div class="form-group">
-                  <label for="new-user-username">Username</label>
-                  <input type="text" id="new-user-username" required />
+                  <label for="new-user-id">Identification Number</label>
+                  <input
+                    type="text"
+                    id="new-user-id"
+                    inputmode="numeric"
+                    pattern="[0-9]+"
+                    maxlength="20"
+                    placeholder="Assign a unique numeric ID"
+                    required
+                  />
+                  <small class="kpi-sub">
+                    This number will be used to access the system.
+                  </small>
                 </div>
                 <div class="form-group">
-                  <label for="new-user-password">Password</label>
-                  <input type="password" id="new-user-password" required />
-                </div>
-                <div class="form-group">
-                  <label for="new-user-role">Role</label>
+                  <label for="new-user-role">Assigned Role</label>
                   <select id="new-user-role">
-                    <option value="Staff">Staff</option>
-                    <option value="Owner">Owner</option>
+                    <option value="Staff">Staff / Cashier</option>
+                    <option value="Owner">Owner / Admin</option>
                   </select>
                 </div>
-                <button type="submit" class="btn btn-primary w-full">Create Account</button>
+                <button type="submit" class="btn btn-primary w-full">
+                  Create Account
+                </button>
               </form>
             </div>
           </div>
-
           <div class="card">
             <div class="card-header">
-              <h3 class="card-title">Audit Trail</h3>
+              <h3 class="card-title">System Audit Trail</h3>
+              <i data-lucide="clipboard-list"></i>
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Timestamp</th>
+                    <th>Date &amp; Time</th>
                     <th>User</th>
                     <th>Role</th>
                     <th>Activity</th>
@@ -773,31 +1638,281 @@
           </div>
         </section>
 
-        <!-- 8. SETTINGS (OWNER ONLY) -->
         <section id="tab-settings" class="tab-panel hidden">
-          <div class="card" style="max-width: 520px;">
-            <div class="card-header">
-              <h3 class="card-title">System Configuration</h3>
+          <div class="page-intro">
+            <div>
+              <span class="section-eyebrow">CONFIGURATION</span>
+              <h1>System Settings</h1>
+              <p>Configure store inventory preferences.</p>
             </div>
-            <form id="settings-form">
-              <div class="form-group">
-                <label for="low-stock-threshold">Low-Stock Alert Threshold (Units)</label>
-                <input type="number" id="low-stock-threshold" min="1" step="1" required />
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Inventory Configuration</h3>
               </div>
-              <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-                <button type="submit" class="btn btn-primary">Save Settings</button>
-                <button type="button" id="reset-demo-btn" class="btn btn-danger">Clear System Data</button>
+              <form id="settings-form">
+                <div class="form-group">
+                  <label for="low-stock-threshold">
+                    Low-Stock Alert Threshold
+                  </label>
+                  <input
+                    type="number"
+                    id="low-stock-threshold"
+                    min="1"
+                    step="1"
+                    required
+                  />
+                  <small class="kpi-sub">
+                    Products at or below this quantity
+                    will be flagged for replenishment.
+                  </small>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  Save Settings
+                </button>
+                <p id="settings-feedback" class="kpi-sub"></p>
+              </form>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Store Information</h3>
               </div>
-              <p id="settings-feedback" class="kpi-sub" style="margin-top: 0.75rem;"></p>
-            </form>
+              <div class="store-info">
+                <h2>CCMC RTW Shop</h2>
+                <p>Imus, Cavite, Philippines</p>
+                <p>Sportswear &amp; Ready-to-Wear Merchandise</p>
+                <hr />
+                <p><strong>System:</strong> Retail Management &amp; POS</p>
+                <p><strong>Version:</strong> 1.0</p>
+                <p><strong>Access:</strong> Owner and Staff</p>
+                <p><strong>Storage:</strong> Browser Local Storage</p>
+              </div>
+            </div>
           </div>
         </section>
       </main>
+      <footer class="workspace-footer">
+        <span>
+          &copy; 2026 CCMC RTW Shop
+        </span>
+        <span>
+          Retail Management System
+        </span>
+      </footer>
     </div>
   </div>
 
   <script src="js/store.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/app.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const dateElement =
+        document.getElementById("current-date");
+      if (dateElement) {
+        dateElement.textContent =
+          new Date().toLocaleDateString("en-PH", {
+            weekday: "long",
+            month: "long",
+            day: "numeric",
+            year: "numeric"
+          });
+      }
+
+      [
+        "pos-payment-method",
+        "pos-cash",
+        "pos-reference"
+      ].forEach((id) => {
+
+        const element = document.getElementById(id);
+        if (element) {
+          element.addEventListener(
+            id === "pos-payment-method" ? "change" : "input",
+            renderPosCartAndTotals
+          );
+        }
+
+      });
+      renderPosCartAndTotals();
+
+      const inventoryType =
+        document.getElementById("inventory-type");
+      const inventoryForm =
+        document.getElementById("inventory-form");
+      function syncInventoryFields() {
+        const operation = inventoryType.value;
+        const groups = {
+          stockin: "stockin-fields",
+          stockout: "stockout-fields",
+          loss: "loss-fields",
+          expense: "expense-fields"
+        };
+        Object.entries(groups).forEach(([type, id]) => {
+
+          const group = document.getElementById(id);
+          if (!group) return;
+
+          const active = type === operation;
+          group.classList.toggle("hidden", !active);
+          group.querySelectorAll("input, select, textarea")
+            .forEach((field) => {
+              field.disabled = !active;
+              field.required = active &&
+                [
+                  "stockin-product",
+                  "stockin-qty",
+                  "stockin-cost",
+                  "stock-product",
+                  "stock-qty",
+                  "stock-reason",
+                  "loss-product",
+                  "loss-qty",
+                  "loss-reason",
+                  "exp-category",
+                  "exp-amount"
+                ].includes(field.id);
+            });
+
+        });
+
+      }
+
+      inventoryType.addEventListener(
+        "change",
+        syncInventoryFields
+      );
+
+      inventoryForm.addEventListener("reset", () => {
+        setTimeout(syncInventoryFields, 0);
+      });
+      syncInventoryFields();
+
+      if (!isOwner) {
+        inventoryType
+          .querySelectorAll(".owner-only")
+          .forEach((option) => option.remove());
+
+      }
+
+      function filterPosProducts() {
+        const query = document
+          .getElementById("pos-product-search")
+          .value.toLowerCase().trim();
+        document
+          .querySelectorAll("#pos-quick-tags [data-pos-tag]")
+          .forEach((button) => {
+
+            const text = (
+              button.textContent + " " +
+              button.dataset.posTag
+            ).toLowerCase();
+            button.hidden = !text.includes(query);
+
+          });
+
+      }
+
+      document
+        .getElementById("pos-product-search")
+        .addEventListener("input", filterPosProducts);
+        const search = document
+          .getElementById("product-search")
+          .value.toLowerCase().trim();
+
+        const category = document
+          .getElementById("product-category-filter")
+          .value;
+        document
+          .querySelectorAll("#products-tbody tr")
+          .forEach((row) => {
+
+            const matchesSearch =
+              row.textContent.toLowerCase().includes(search);
+            const matchesCategory =
+              category === "ALL" ||
+              row.cells[2]?.textContent.trim() === category;
+            row.hidden =
+              !(matchesSearch && matchesCategory);
+
+          });
+
+      }
+
+      document
+        .getElementById("product-search")
+        .addEventListener("input", filterProducts);
+      document
+        .getElementById("product-category-filter")
+        .addEventListener("change", filterProducts);
+
+      function populateReturnSales() {
+        const select =
+          document.getElementById("return-sale");
+        const currentState = loadState();
+        const previous = select.value;
+        select.replaceChildren(
+          new Option("Select completed sale", "")
+        );
+
+        currentState.sales
+          .filter((sale) => sale.status !== "Voided")
+          .forEach((sale) => {
+            const returned = currentState.returns
+              .filter((record) => record.saleId === sale.id)
+              .reduce(
+                (total, record) => total + Number(record.qty),
+                0
+              );
+
+            const remaining = Number(sale.qty) - returned;
+            if (remaining <= 0) return;
+            const label =
+              `${sale.productName} | ${sale.date} | ` +
+              `${remaining} returnable | ${sale.id}`;
+            select.add(new Option(label, sale.id));
+
+          });
+
+        if (
+          Array.from(select.options)
+            .some((option) => option.value === previous)
+        ) {
+          select.value = previous;
+        }
+
+      }
+
+      populateReturnSales();
+      const productObserver = new MutationObserver(
+        filterProducts
+      );
+      productObserver.observe(
+        document.getElementById("products-tbody"),
+        { childList: true }
+      );
+      const catalogObserver = new MutationObserver(
+        filterPosProducts
+      );
+      catalogObserver.observe(
+        document.getElementById("pos-quick-tags"),
+        { childList: true }
+      );
+      const salesObserver = new MutationObserver(
+        populateReturnSales
+      );
+      salesObserver.observe(
+        document.getElementById("sales-ledger-tbody"),
+        { childList: true }
+      );
+
+    });
+  </script>
 </body>
 </html>

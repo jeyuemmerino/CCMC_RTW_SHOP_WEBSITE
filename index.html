@@ -1,49 +1,161 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CCMC RTW Shop — Sign In</title>
+
+  <title>CCMC RTW Shop — System Access</title>
+
+  <meta name="theme-color" content="#392D2A" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body>
+
+<body class="login-page">
+
   <div class="login-split">
+
+    <!-- Brand Section -->
     <section class="login-visual">
-      <div>
-        <span class="brand-badge">Imus, Cavite • Sportswear &amp; RTW</span>
+
+      <div class="login-brand">
+
+        <span class="brand-badge">
+          IMUS, CAVITE • SPORTSWEAR &amp; RTW
+        </span>
+
         <h1>CCMC RTW Shop</h1>
+
+        <p class="login-tagline">
+          Simplifying retail operations.
+        </p>
+
+        <p class="login-description">
+          Inventory, sales, and business management
+          in one organized workspace.
+        </p>
+
+      </div>
+
+      <div class="login-visual-footer">
+        <span>Inventory Management</span>
+        <span>Point of Sale</span>
+        <span>Business Analytics</span>
       </div>
 
     </section>
 
+    <!-- Login Section -->
     <section class="login-panel">
+
       <div class="login-card">
-        <h2>Welcome Back</h2>
-        <p class="subtitle">Sign in with your authorized owner or staff account.</p>
 
-        <div id="login-error" class="alert-box alert-error hidden"></div>
+        <div class="login-card-header">
 
+          <span class="login-eyebrow">
+            MANAGEMENT WORKSPACE
+          </span>
+
+          <h2>Welcome Back</h2>
+
+          <p class="subtitle">
+            Enter your assigned identification number
+            to access the system.
+          </p>
+
+        </div>
+
+        <!-- Error Message -->
+        <div
+          id="login-error"
+          class="alert-box alert-error hidden"
+          role="alert"
+          aria-live="polite"
+        ></div>
+
+        <!-- ID Login Form -->
         <form id="login-form">
-          <div class="form-group">
-            <label for="username">Username</label>
-            <input type="text" id="username" name="username" placeholder="Enter username" required autocomplete="username" />
-          </div>
 
           <div class="form-group">
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" placeholder="Enter password" required autocomplete="current-password" />
+
+            <label for="user-id">
+              Identification Number
+            </label>
+
+            <input
+              type="text"
+              id="user-id"
+              name="userId"
+              placeholder="Enter your ID number"
+              inputmode="numeric"
+              pattern="[0-9]+"
+              autocomplete="off"
+              maxlength="20"
+              required
+              autofocus
+            />
+
+            <small class="login-field-hint">
+              Use the unique ID assigned to your account.
+            </small>
+
           </div>
 
-          <button type="submit" class="btn btn-primary w-full">Sign In to System</button>
+          <button
+            type="submit"
+            id="login-submit"
+            class="btn btn-primary w-full"
+          >
+            Access System
+          </button>
+
         </form>
+
+        <div class="login-divider"></div>
+
+        <div class="login-notice">
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+
+          <span>For authorized owners and staff only.</span>
+
+        </div>
+
       </div>
+
+      <footer class="login-footer">
+        &copy; 2026 CCMC RTW Shop. All rights reserved.
+      </footer>
+
     </section>
+
   </div>
 
   <script src="js/store.js"></script>
   <script src="js/auth.js"></script>
+
 </body>
 </html>
